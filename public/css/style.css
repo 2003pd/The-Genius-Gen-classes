@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body {
+margin: 0; font-family: Arial, sans-serif; background: #f4f6f8;
+}
+.topbar {
+background: #1f2937; color: #fff; padding: 15px 20px;
+display: flex; justify-content: space-between; align-items: center;
+}
+.logout {
+background: #ef4444; color: #fff; border: none; padding: 8px 14px; cursor: pointer;
+}
+.container {
+padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;
+}
+.card {
+background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+.card h3 { margin-top: 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+.paid { color: green; font-weight: bold; }

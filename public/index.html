@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightFuture Tuition Classes</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+body{
+  background:#f9f9fb;
+  color:#333;
+  line-height:1.7;
+}
+a{ text-decoration:none; }
+
+/* ===== HEADER ===== */
+header{
+  background: linear-gradient(90deg, #5a0d9e, #9b30ff);
+  color:#fff;
+  padding:18px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+header h1{
+  font-size:26px;
+  letter-spacing:1px;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+nav ul li a{
+  color:#fff;
+  font-weight:600;
+  transition:.3s;
+}
+nav ul li a:hover{
+  color:#f3e5ff;
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:90vh;
+  background:
+    linear-gradient(rgba(90,13,158,0.75), rgba(155,48,255,0.75)),
+    url('https://images.unsplash.com/photo-1581091012184-5b3c5ef5bbeb?auto=format&fit=crop&w=1470&q=80')
+    center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.hero h2{
+  font-size:52px;
+  margin-bottom:15px;
+  animation: fadeInDown 1s ease forwards;
+}
+.hero p{
+  font-size:20px;
+  max-width:650px;
+  margin:auto;
+  animation: fadeInUp 1s ease forwards;
+}
+.hero a{
+  display:inline-block;
+  margin-top:30px;
+  background:#fff;
+  color:#5a0d9e;
+  padding:14px 32px;
+  border-radius:30px;
+  font-weight:700;
+  transition:.3s;
+}
+.hero a:hover{
+  background:#f3f3f3;
+  transform:translateY(-3px);
+}
+
+/* ===== SECTIONS ===== */
+section{
+  padding:80px 60px;
+}
+.section-title{
+  text-align:center;
+  font-size:34px;
+  color:#5a0d9e;
+  margin-bottom:50px;
+}
+
+/* ===== COURSES ===== */
+.courses{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+.course{
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
+  transition:.3s;
+}
+.course:hover{
+  transform:translateY(-8px);
+}
+.course h3{
+  color:#5a0d9e;
+  margin-bottom:10px;
+}
+
+/* ===== TEACHERS ===== */
+.teachers{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+.teacher{
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
+  transition:.3s;
+}
+.teacher:hover{
+  transform:scale(1.05);
+}
+.teacher img{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  margin-bottom:15px;
+}
+.teacher h4{
+  color:#5a0d9e;
+  margin-bottom:6px;
+}
+
+/* ===== WHY CHOOSE US ===== */
+.why-us{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+.why-card{
+  background:linear-gradient(135deg,#9b30ff,#5a0d9e);
+  color:#fff;
+  padding:30px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+  transition:.3s;
+}
+.why-card:hover{
+  transform:translateY(-8px) scale(1.05);
+}
+.why-card h3{
+  margin-bottom:15px;
+}
+.why-card p{
+  font-size:16px;
+}
+
+/* ===== TESTIMONIALS (CAROUSEL) ===== */
+.carousel{
+  position:relative;
+  overflow:hidden;
+  max-width:900px;
+  margin:0 auto;
+}
+.carousel-track{
+  display:flex;
+  transition:transform 0.5s ease;
+}
+.carousel .testimonial{
+  min-width:100%;
+  box-sizing:border-box;
+  background:#fff;
+  padding:30px;
+  border-left:5px solid #5a0d9e;
+  border-radius:10px;
+  font-style:italic;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
+  transition:.3s;
+}
+.carousel .testimonial h4{
+  margin-top:15px;
+  font-style:normal;
+  color:#5a0d9e;
+}
+.carousel button{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(90,13,158,0.8);
+  color:#fff;
+  border:none;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:24px;
+  border-radius:50%;
+  transition:.3s;
+}
+.carousel button:hover{
+  background:rgba(155,48,255,0.9);
+}
+.carousel .prev{
+  left:10px;
+}
+.carousel .next{
+  right:10px;
+}
+
+/* ===== FAQ ===== */
+.faq-item{
+  margin-bottom:20px;
+  border-radius:10px;
+  background:#fff;
+  padding:20px;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
+  cursor:pointer;
+  transition:.3s;
+}
+.faq-item:hover{ transform:translateY(-3px);}
+.faq-answer{
+  display:none;
+  padding-top:10px;
+  color:#555;
+}
+
+/* ===== CONTACT ===== */
+.contact form{
+  max-width:600px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.contact input,
+.contact textarea{
+  padding:14px;
+  font-size:16px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+.contact button{
+  background:#5a0d9e;
+  color:#fff;
+  padding:14px;
+  border:none;
+  font-size:18px;
+  font-weight:600;
+  border-radius:30px;
+  cursor:pointer;
+  transition:.3s;
+}
+.contact button:hover{
+  background:#7b30ff;
+}
+.special-course {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: #333;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+.special-course:hover {
+  transform: translateY(-8px) scale(1.03);
+}
+.special-course h3 {
+  color: #6a0dad;
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+.special-course p {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.special-course .badge {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  background: #6a0dad;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.special-course ul {
+  list-style: inside disc;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+/* ===== FOOTER ===== */
+footer{
+  background: linear-gradient(90deg, #5a0d9e, #9b30ff);
+  color:#fff;
+  text-align:center;
+  padding:20px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  header{ flex-direction:column; gap:10px; }
+  section{ padding:60px 25px; }
+  .hero h2{ font-size:38px; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInDown{
+  0%{ opacity:0; transform:translateY(-20px);}
+  100%{ opacity:1; transform:translateY(0);}
+}
+@keyframes fadeInUp{
+  0%{ opacity:0; transform:translateY(20px);}
+  100%{ opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>The Genius Gen Classes</h1>
+  <nav>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#teachers">Teachers</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#faq">FAQs</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="/index2.html">Login</a></li>
+      <li><a href="/dashboard.html">Dashboard</a></li>
+       <li><a href="/photo.html">Photos</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div>
+    <h2>Shaping Bright Futures</h2>
+    <p>
+      Personalized tuition classes with expert teachers, proven results,
+      and a supportive learning environment for academic excellence.
+    </p>
+    <a href="#contact">Enroll Today</a>
+  </div>
+</section>
+
+<section id="courses">
+  <h2 class="section-title">Our Popular Courses</h2>
+  <div class="courses">
+    <div class="course">
+      <h3>Mathematics</h3>
+      <p>Concept-based learning to strengthen fundamentals and excel in exams.</p>
+    </div>
+    <div class="course">
+      <h3>Science</h3>
+      <p>Physics, Chemistry & Biology with practical explanations and doubt clearing.</p>
+    </div>
+    <div class="course">
+      <h3>English & Grammar</h3>
+      <p>Improve fluency, writing skills and confidence for academics & competitions.</p>
+    </div>
+    
+  </div>
+  <div class="course special-course">
+  <div class="badge">LKG - Class 4</div>
+  <h3>Early Learning Program</h3>
+  <p>Fun and interactive sessions to build strong basics in Math, English, and Creativity.</p>
+  <ul>
+    <li>Colorful & Engaging Lessons</li>
+    <li>Games & Activities</li>
+    <li>Confidence Building</li>
+  </ul>
+</div>
+</section>
+
+<section id="achievements">
+  <h2 class="section-title">Our Achievements</h2>
+  <div class="why-us">
+    <div class="why-card">
+      <h3>15+ Students</h3>
+      <p>Successfully trained students in various academic streams.</p>
+    </div>
+    <div class="why-card">
+      <h3>95% Exam Success</h3>
+      <p>Most of our students score top grades consistently.</p>
+    </div>
+    <div class="why-card">
+      <h3>7+ Years Experience</h3>
+      <p>Proven track record of excellence in teaching and mentoring.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="why-us">
+  <h2 class="section-title">Why Choose Us?</h2>
+  <div class="why-us">
+    <div class="why-card">
+      <h3>Friendly Teachers</h3>
+      <p>Learn from highly experienced educators who focus on concept clarity.</p>
+    </div>
+    <div class="why-card">
+      <h3>Interactive Learning</h3>
+      <p>Engaging sessions with practical examples and doubt-solving sessions.</p>
+    </div>
+    <div class="why-card">
+      <h3>Proven Results</h3>
+      <p>Many students achieving top grades and academic success.</p>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <h2 class="section-title">Student Success Stories</h2>
+  <div class="carousel">
+    <div class="carousel-track">
+      <div class="testimonial">
+        <p>“BrightFuture helped me improve my concepts and score top grades.”</p>
+        <h4>— Rohan Kumar</h4>
+      </div>
+      <div class="testimonial">
+        <p>“Teachers are supportive and explain topics in a very simple way.”</p>
+        <h4>— Ananya Gupta</h4>
+      </div>
+      <div class="testimonial">
+        <p>“Best tuition classes for Science and Maths. Highly recommended!”</p>
+        <h4>— Priyanka Sharma</h4>
+      </div>
+      <div class="testimonial">
+        <p>“The teaching style is excellent and keeps me motivated.”</p>
+        <h4>— Sameer Verma</h4>
+      </div>
+    </div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+  <div class="faq-item">What are the class timings?
+    <div class="faq-answer">We offer flexible batches in the morning, afternoon, and evening to suit students' schedules.</div>
+  </div>
+  <div class="faq-item">Do you provide online classes?
+    <div class="faq-answer">Yes, we provide both online and offline classes with live sessions.</div>
+  </div>
+  <div class="faq-item">How can I enroll?
+    <div class="faq-answer">You can enroll by filling the contact form or visiting our institute directly.</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Get in Touch</h2>
+  <div class="contact">
+    <form id="contactForm">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © 2025 BrightFuture Tuition Classes. All Rights Reserved.
+</footer>
+
+<script>
+// FAQ Toggle
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const answer = item.querySelector('.faq-answer');
+    answer.style.display = (answer.style.display === 'block') ? 'none' : 'block';
+  });
+});
+
+// Carousel JS
+const track = document.querySelector('.carousel-track');
+const slides = Array.from(track.children);
+const nextBtn = document.querySelector('.next');
+const prevBtn = document.querySelector('.prev');
+let index = 0;
+
+function updateCarousel() {
+  track.style.transform = `translateX(-${index * 100}%)`;
+}
+
+nextBtn.addEventListener('click', () => {
+  index = (index + 1) % slides.length;
+  updateCarousel();
+});
+
+prevBtn.addEventListener('click', () => {
+  index = (index - 1 + slides.length) % slides.length;
+  updateCarousel();
+});
+
+// Auto slide every 5s
+setInterval(() => {
+  index = (index + 1) % slides.length;
+  updateCarousel();
+}, 5000);
+</script>
+
+</body>
+</html>

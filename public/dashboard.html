@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightFuture Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif; }
+body { background: #f4f4f8; }
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(90deg, #5a0d9e, #1a001f);
+  color: white;
+  padding: 12px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.navbar h1 { font-size: 24px; font-weight: 700; }
+.nav-links { display: flex; gap: 20px; }
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.1); }
+
+/* MAIN DASHBOARD GRID */
+.main {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+.sidebar {
+  background: #1a001f;
+  color: white;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.sidebar h3 { margin-bottom: 10px; color: #ffccff; }
+.sidebar button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #5a0d9e;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.sidebar button:hover { background: #7b30ff; }
+.sidebar ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.sidebar ul li a { color: white; text-decoration: none; transition: 0.3s; }
+.sidebar ul li a:hover { color: #ffccff; }
+
+/* CONTENT AREA */
+.content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 20px;
+}
+
+/* CARDS */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+.card h3 { margin-bottom: 12px; color: #5a0d9e; }
+.card p { font-size: 14px; color: #333; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+
+/* ADD PAGE FORM */
+#addPageForm { display: flex; gap: 10px; margin-top: 10px; }
+#addPageForm input { flex: 1; padding: 6px 10px; border-radius: 6px; border: 1px solid #ccc; }
+#addPageForm button { padding: 6px 12px; background: #5a0d9e; color: white; border: none; border-radius: 6px; cursor: pointer; transition: 0.3s; }
+#addPageForm button:hover { background: #7b30ff; }
+
+/* RESPONSIVE */
+@media(max-width: 900px){
+  .main { grid-template-columns: 1fr; }
+  .sidebar { flex-direction: row; overflow-x: auto; }
+  .sidebar ul { flex-direction: row; gap: 15px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h1>BrightFuture Dashboard</h1>
+  <div class="nav-links" id="navLinks">
+    <!-- Dynamic Links will appear here -->
+    <a href="index.html">Home</a>
+    <a href="#">Profile</a>
+  </div>
+</div>
+
+<!-- MAIN GRID -->
+<div class="main">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>Pages</h3>
+    <ul id="sidebarPages">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Profile</a></li>
+    </ul>
+    <form id="addPageForm">
+      <input type="text" id="newPageName" placeholder="New Page Name" required>
+      <button type="submit">Add</button>
+    </form>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <!-- CONTENT AREA -->
+  <div class="content">
+    <div class="card">
+      <h3>Welcome, <span id="userName"></span>!</h3>
+      <p>This is your dashboard where you can manage pages, view info, and explore statistics.</p>
+    </div>
+    <div class="card">
+      <h3>Statistics</h3>
+      <p>Total Pages: <span id="pageCount">2</span></p>
+      <p>Last Added: <span id="lastPage">Home</span></p>
+    </div>
+    <div class="card">
+  <h3>Calendar</h3>
+  <label for="calendarDate" class="sr-only">Select Date</label>
+  <input type="date" id="calendarDate">
+</div>
+
+    <div class="card">
+      <h3>Quick Actions</h3>
+      <button onclick="alert('Action 1 clicked!')">Action 1</button>
+      <button onclick="alert('Action 2 clicked!')">Action 2</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// 🔐 Check login
+const user = JSON.parse(localStorage.getItem("user"));
+if(!user){
+  alert("Please login first!");
+  window.location.href = "login.html";
+}
+
+// Display user name
+document.getElementById("userName").innerText = user.name;
+
+// LOGOUT
+document.getElementById("logoutBtn").addEventListener("click", ()=>{
+  localStorage.removeItem("user");
+  window.location.href = "login.html";
+});
+
+// ADD NEW PAGE
+const addPageForm = document.getElementById("addPageForm");
+const newPageInput = document.getElementById("newPageName");
+const sidebarPages = document.getElementById("sidebarPages");
+const navLinks = document.getElementById("navLinks");
+const pageCount = document.getElementById("pageCount");
+const lastPage = document.getElementById("lastPage");
+
+function updateStats(){
+  pageCount.innerText = sidebarPages.children.length;
+  lastPage.innerText = sidebarPages.lastElementChild.querySelector("a").innerText;
+}
+
+addPageForm.addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const pageName = newPageInput.value.trim();
+  if(pageName === "") return;
+
+  // Add to sidebar
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = "#";
+  a.innerText = pageName;
+  li.appendChild(a);
+  sidebarPages.appendChild(li);
+
+  // Add to navbar
+  const navA = document.createElement("a");
+  navA.href = "#";
+  navA.innerText = pageName;
+  navLinks.appendChild(navA);
+
+  newPageInput.value = "";
+  updateStats();
+});
+
+updateStats();
+</script>
+
+</body>
+</html>
